@@ -1,0 +1,15 @@
+# the goal of linter is - whenever someone changes the python code , the linter will check if the syntax ,
+# format , indentation is correct or not 
+name: lint
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout/clone the code
+        uses: actions/checkout@v7
+      - name: install Linter
+        run: pip install ruff
